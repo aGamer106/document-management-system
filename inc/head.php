@@ -3,20 +3,25 @@
 ?>
 <!DOCTYPE html>
 <html lang="en">
-    <head>
+
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/mobile.css" media="only screen and (max-width: 1000px)">
+    <link rel="stylesheet" href="css/desktop.css" media="only screen and (min-width: 1000px)">
     <title><?= $title ?></title>
 </head>
+
 <body>
     <header class="wrapper">
         <a href="index.php">Home</a>
         <!-- Logged in view -->
         <?php if (isset($_SESSION['logged_on'])) { ?>
             <a href="inc/logout.php">Logout</a>
-        <!-- Not logged in view -->
+            <!-- Not logged in view -->
         <?php } else { ?>
             <a href="login.php">Login</a>
             <a href="register.php">Register</a>

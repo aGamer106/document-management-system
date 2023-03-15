@@ -1,40 +1,42 @@
+/* This file should only be used to create new variable */
 * {
-    padding: 0;
-    margin: 0;
-    box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
 }
 
 :root {
-    --red: red;
+  --red: red;
 }
 
 .wrapper {
-    width: clamp(200px, 100%, 1400px);
-    /* background: var(--red); */
-    margin: auto;
+  width: clamp(200px, 100%, 1400px);
+  /* background: var(--red); */
+  margin: auto;
 }
 
 .grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
 }
 
-.span1, .span2, .span3 {
-    grid-column: span 4;
-    padding: 20px;
+.span1,
+.span2,
+.span3 {
+  grid-column: span 4;
+  padding: 20px;
 }
 
-@media only screen and (min-width: 1000px)
-{
-    .grid {
-        grid-template-columns: repeat(12, 1fr);
-    }
+@media only screen and (min-width: 1000px) {
+  .grid {
+    grid-template-columns: repeat(12, 1fr);
+  }
 
-    .span1 {
-        grid-column: span 12;
-    }
+  .span1 {
+    grid-column: span 12;
+  }
 
-    .span2 {
-        grid-column: span 6;
-    }
+  .span2 {
+    grid-column: span 6;
+  }
 }

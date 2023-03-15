@@ -1,6 +1,7 @@
     </main>
     <footer class="wrapper">
-        
+
     </footer>
-</body>
-</html>
+    </body>
+
+    </html>

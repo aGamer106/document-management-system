@@ -2,8 +2,7 @@
 // Start the session
 session_start();
 // Only none logged on user can view this page
-if (isset($_SESSION['logged_on']))
-{
+if (isset($_SESSION['logged_on'])) {
     header('location: index.php');
 }
 // Check if user reached by POST method
@@ -35,8 +34,8 @@ include_once 'inc/head.php';
     <input type="text" id="username" name="username">
     <label for="password">Password</label>
     <input type="password" id="password" name="password">
-    <input type="submit" value="login" name="login"> 
-    <?php if(isset($_SESSION['error'])) {
+    <input type="submit" value="login" name="login">
+    <?php if (isset($_SESSION['error'])) {
         echo $_SESSION['error'];
         unset($_SESSION['error']);
     } ?>
