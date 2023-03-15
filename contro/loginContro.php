@@ -41,6 +41,7 @@ class LoginContro extends Login
         session_regenerate_id();
         $_SESSION['logged_on'] = true;
         $_SESSION['active'] = $result['active'];
+        $_SESSION['role'] = $result['role'];
         $_SESSION['userID'] = $result['userID'];
         $_SESSION['firstName'] = ucfirst($result['firstName']);
         $_SESSION['lastName'] = ucfirst($result['lastName']);

@@ -19,7 +19,11 @@
     <header class="wrapper">
         <a href="index.php">Home</a>
         <!-- Logged in view -->
-        <?php if (isset($_SESSION['logged_on'])) { ?>
+        <?php if (isset($_SESSION['logged_on'])) {
+            if ($_SESSION['role'] == 'admin') { ?>
+                <!-- Admin -->
+                <a href="account.php">Accounts</a>
+            <?php } ?>
             <a href="inc/logout.php">Logout</a>
             <!-- Not logged in view -->
         <?php } else { ?>

@@ -35,7 +35,7 @@ CREATE TABLE `user` (
   `lastName` varchar(50) NOT NULL,
   `email` varchar(100) NOT NULL,
   `mobile` int(15) NOT NULL,
-  `role` int(11) NOT NULL,
+  `role` varchar(10) NOT NULL,
   `active` int(11) NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
@@ -44,7 +44,7 @@ CREATE TABLE `user` (
 --
 
 INSERT INTO `user` (`userID`, `username`, `password`, `firstName`, `lastName`, `email`, `mobile`, `role`, `active`) VALUES
-(1, 'sammo', '12345', 'ayman', 'sammo', 'sammo@gmail.com', 2147483647, 0, 0);
+(1, 'admin', '12345', 'Ryan', 'Smith', 'ryan@gmail.com', 2147483647, 'admin', 1);
 
 --
 -- Indexes for dumped tables
