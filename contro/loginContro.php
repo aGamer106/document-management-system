@@ -19,21 +19,21 @@ class LoginContro extends Login
         // Check all field are filled
         if (empty($this->username) || empty($this->password)) {
             $_SESSION['error'] = 'Please make sure all field are filled';
-            header('location: ../login.php');
+            header('location: login.php');
             exit();
         }
 
         // Verify that user exist
         if ($result['username'] != $this->username) {
             $_SESSION['error'] = 'User does not exist';
-            header('location: ../login.php');
+            header('location: login.php');
             exit();
         }
 
         // Verify password matches, in this case password is not hashed
         if ($this->password != $result['password']) {
             $_SESSION['error'] = 'Password not matching';
-            header('location: ../login.php');
+            header('location: login.php');
             exit();
         }
 

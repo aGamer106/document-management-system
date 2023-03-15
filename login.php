@@ -27,7 +27,7 @@ $title = 'Login';
 // Load the header
 include_once 'inc/head.php';
 ?>
-<form action="<?php $_SERVER['PHP_SELF'] ?>" method="POST">
+<form method="POST">
     <!-- Username -->
     <label for="username">Username</label>
     <input type="text" id="username" name="username">

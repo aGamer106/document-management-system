@@ -31,14 +31,14 @@ class RegisterContro extends Register
         // Check all field are filled
         if (empty($this->username) || empty($this->password) || empty($this->passwordConfirm) || empty($this->firstName) || empty($this->lastName) || empty($this->email) || empty($this->mobile) || empty($this->role)) {
             $_SESSION['error'] = 'Please make sure all field are filled';
-            header('location: ../register.php');
+            header('location: register.php');
             exit();
         }
 
         // Verify that the password matches
         if ($this->password != $this->passwordConfirm) {
             $_SESSION['error'] = 'Password not matching';
-            header('location: ../register.php');
+            header('location: register.php');
             exit();
         }
 
