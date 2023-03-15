@@ -9,7 +9,7 @@ include_once 'inc/head.php';
 <h1>Home page</h1>
 <?php
     if (isset($_SESSION['logged_on'])) {
-        echo '<p>Welcome back ' . $_SESSION['user_username'] . '</p>';
+        echo '<p>Welcome back ' . $_SESSION['firstName'] . ' ' . $_SESSION['lastName'] . '</p>';
     }
 ?>
 <?php

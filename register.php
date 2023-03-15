@@ -11,31 +11,62 @@ if (isset($_POST['register'])) {
     // Grab data
     $username = $_POST['username'];
     $password = $_POST['password'];
-    $password = $_POST['password'];
-    $password = $_POST['password'];
+    $passwordConfirm = $_POST['passwordConfirm'];
+    $firstName = $_POST['firstName'];
+    $lastName = $_POST['lastName'];
+    $email = $_POST['email'];
+    $mobile = $_POST['mobile'];
+    $role = $_POST['role'];
 
     // Instantiate Class
-    include_once 'model/login.php';
-    include_once 'contro/loginContro.php';
-    $login = new LoginContro($username, $password);
+    include_once 'model/register.php';
+    include_once 'contro/registerContro.php';
+    $register = new registerContro($username, $password, $passwordConfirm, $firstName, $lastName, $email, $mobile, $role);
 
     // Running the code
-    $login->login();
+    $register->register();
 
     // Redirect if successful
-    header('location: index.php');
+    header('location: login.php');
 }
 // Set title
-$title = 'Login';
+$title = 'Register';
 // Load the header
 include_once 'inc/head.php';
 ?>
 <form action="<?php $_SERVER['PHP_SELF'] ?>" method="POST">
+    <!-- Username -->
     <label for="username">Username</label>
     <input type="text" id="username" name="username">
+    <!-- Password  -->
     <label for="password">Password</label>
     <input type="password" id="password" name="password">
-    <input type="submit" value="login" name="login"> 
+    <!-- Password Confirm -->
+    <label for="passwordConfirm">Password Confirm</label>
+    <input type="password" id="passwordConfirm" name="passwordConfirm">
+    <!-- First Name -->
+    <label for="firstName">First Name</label>
+    <input type="text" id="firstName" name="firstName">
+    <!-- Last Name -->
+    <label for="lastName">Last Name</label>
+    <input type="text" id="lastName" name="lastName">
+    <!-- Email -->
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email">
+    <!-- Mobile -->
+    <label for="mobile">Mobile</label>
+    <input type="number" id="mobile" name="mobile">
+    <!-- Role -->
+    <label for="role">Role</label>
+    <select id="role" name="role">
+        <option>Editor</option>
+        <option>Viewer</option>
+        <option>Adder</option>
+        <option>Admin</option>
+    </select>
+    <!-- Submit -->
+    <input type="submit" value="Register" name="register"> 
+    <!--Error  -->
     <?php if(isset($_SESSION['error'])) {
         echo $_SESSION['error'];
         unset($_SESSION['error']);

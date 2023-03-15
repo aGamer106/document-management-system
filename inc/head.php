@@ -18,6 +18,7 @@
         <!-- Not logged in view -->
         <?php } else { ?>
             <a href="login.php">Login</a>
+            <a href="register.php">Register</a>
         <?php } ?>
     </header>
     <main>

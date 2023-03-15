@@ -24,14 +24,14 @@ class LoginContro extends Login
         }
 
         // Verify that user exist
-        if ($result['user_username'] != $this->username) {
+        if ($result['username'] != $this->username) {
             $_SESSION['error'] = 'User does not exist';
             header('location: ../login.php');
             exit();
         }
 
         // Verify password matches, in this case password is not hashed
-        if ($this->password != $result['user_password']) {
+        if ($this->password != $result['password']) {
             $_SESSION['error'] = 'Password not matching';
             header('location: ../login.php');
             exit();
@@ -40,7 +40,9 @@ class LoginContro extends Login
         // Add sessions veriable / UserId is stored to track the user around the website
         session_regenerate_id();
         $_SESSION['logged_on'] = true;
-        $_SESSION['user_id'] = $result['user_id'];
-        $_SESSION['user_username'] = $result['user_username'];
+        $_SESSION['active'] = $result['active'];
+        $_SESSION['userID'] = $result['userID'];
+        $_SESSION['firstName'] = ucfirst($result['firstName']);
+        $_SESSION['lastName'] = ucfirst($result['lastName']);
     }
 }

@@ -4,7 +4,7 @@ class Dbh
     private $host = 'localhost';
     private $user = 'root';
     private $pass = '';
-    private $dbName = 'login';
+    private $dbName = 'stageThree';
 
     protected function connect()
     {

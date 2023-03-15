@@ -29,11 +29,15 @@ $title = 'Login';
 include_once 'inc/head.php';
 ?>
 <form action="<?php $_SERVER['PHP_SELF'] ?>" method="POST">
+    <!-- Username -->
     <label for="username">Username</label>
     <input type="text" id="username" name="username">
+    <!-- Password  -->
     <label for="password">Password</label>
     <input type="password" id="password" name="password">
-     <input type="submit" value="login" name="login"> 
+    <!-- Submit -->
+    <input type="submit" value="Login" name="login"> 
+    <!--Error  -->
     <?php if(isset($_SESSION['error'])) {
         echo $_SESSION['error'];
         unset($_SESSION['error']);
