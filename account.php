@@ -34,18 +34,20 @@ $results = $user->getAllInactiveUser();
 if ($results != 0) {
     foreach ($results as $result) {
 ?>
-        <!-- User Info -->
-        <p>First name: <?= $result['firstName'] ?></p>
-        <p>Last name: <?= $result['lastName'] ?></p>
-        <p>Email: <?= $result['email'] ?></p>
-        <p>Username: <?= $result['username'] ?></p>
-        <p>Role: <?= $result['role'] ?></p>
-        <!-- Accept / Decline -->
-        <form action="<?php $_SERVER['PHP_SELF'] ?>" method="POST">
-            <input type="int" value="<?= $result['userID'] ?>" name="userID" style="display: none;">
-            <input type="submit" value="Accept" name="accept">
-            <input type="submit" value="Decline" name="decline">
-        </form>
+        <div class="span3">
+            <!-- User Info -->
+            <p>First name: <?= $result['firstName'] ?></p>
+            <p>Last name: <?= $result['lastName'] ?></p>
+            <p>Email: <?= $result['email'] ?></p>
+            <p>Username: <?= $result['username'] ?></p>
+            <p>Role: <?= $result['role'] ?></p>
+            <!-- Accept / Decline -->
+            <form action="<?php $_SERVER['PHP_SELF'] ?>" method="POST">
+                <input type="int" value="<?= $result['userID'] ?>" name="userID" style="display: none;">
+                <input type="submit" value="Accept" name="accept">
+                <input type="submit" value="Decline" name="decline">
+            </form>
+        </div>
     <?php }
 } else { ?>
     <p>No new users found</p>
