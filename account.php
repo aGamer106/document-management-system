@@ -2,7 +2,7 @@
 // Start the session
 session_start();
 // Only admin allowed on here
-if ($_SESSION['role'] == 'admin' && $_SESSION['active'] == 1) {
+if ($_SESSION['role'] != 'admin' || $_SESSION['active'] != 1) {
     header('location: login.php');
 }
 // Set title
