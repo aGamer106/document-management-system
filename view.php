@@ -62,11 +62,13 @@ if (count($image_files) > 0) {
                 <li>Document Level<?= $results[$x]['level'] ?></li>
                 <li>Upload Date: <?= $results[$x]['date'] ?></li>
                 <li><a href="<?= $image ?>">View</a></li>
-                <form method="POST">
-                    <input type="hidden" value="<?= $image ?>" name="file">
-                    <!-- Submit -->
-                    <input type="submit" value="Delete" name="delete">
-                </form>
+                <?php if ($_SESSION['role'] == 'admin' || $_SESSION['role'] == 'adder') { ?>
+                    <form method="POST">
+                        <input type="hidden" value="<?= $image ?>" name="file">
+                        <!-- Submit -->
+                        <input type="submit" value="Delete" name="delete">
+                    </form>
+                <?php } ?>
             </ul>
 <?php }
     }

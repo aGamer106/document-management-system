@@ -59,8 +59,10 @@ CREATE TABLE `user` (
 --
 
 INSERT INTO `user` (`userID`, `username`, `password`, `firstName`, `lastName`, `email`, `mobile`, `role`, `active`) VALUES
-(1, 'admin', '12345', 'Ryan', 'Smith', 'ryan@gmail.com', 2147483647, 'admin', 1);
-
+(1, 'admin', '12345', 'Ryan', 'Smith', 'ryan@gmail.com', 2147483647, 'admin', 1),
+(2, 'add', '12345', 'Sophia', 'Martinez', 'sophia@gmail.com', 12345, 'adder', 1),
+(3, 'edit', '12345', 'Ethan', 'Nguyen', 'ethan@gmail.com', 12345, 'editor', 1),
+(4, 'view', '12345', 'Olivia', 'Patel', 'olivia@gmail.com', 123, 'viewer', 1);
 --
 -- Indexes for dumped tables
 --
@@ -85,7 +87,7 @@ ALTER TABLE `user`
 -- AUTO_INCREMENT for table `document`
 --
 ALTER TABLE `document`
-  MODIFY `documentID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `documentID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `user`
