@@ -8,7 +8,7 @@ class DocumentContro extends Document
     private $level;
     private $date;
 
-    public function __construct($userID, $file, $title, $level, $date)
+    public function __construct($userID = null, $file = null, $title= null, $level = null, $date = null)
     {
         $this->userID = $userID;
         $this->file = $file;
@@ -19,5 +19,9 @@ class DocumentContro extends Document
     public function document()
     {
         $this->saveDocumentPath($this->userID, $this->file, $this->title, $this->level, $this->date);
+    }
+    public function getDocument($userID = null) 
+    {
+        return $this->getAllDocument($userID);
     }
 }

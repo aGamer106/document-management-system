@@ -8,4 +8,21 @@ class Document extends Dbh
         $stmt = $this->connect()->prepare($sql);
         $stmt->execute([$userID, $file, $title, $level, $date]);
     }
+    protected function getAllDocument($userID = null)
+    {
+        if ($userID == null) {
+            $sql = 'SELECT * FROM `document` ORDER BY `documentID` DESC';
+            $stmt = $this->connect()->prepare($sql);
+            $stmt->execute();
+            $result = $stmt->fetchAll();
+            return $result;
+        }
+        else {
+            $sql = 'SELECT * FROM `document` WHERE `userID` = ? ORDER BY `documentID` DESC';
+            $stmt = $this->connect()->prepare($sql);
+            $stmt->execute([$userID]);
+            $result = $stmt->fetchAll();
+            return $result;
+        }
+    }
 }

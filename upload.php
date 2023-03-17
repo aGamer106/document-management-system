@@ -45,7 +45,7 @@ if (isset($_POST['submit'])) {
         $_SESSION['error'] = 'Sorry, your file was not uploaded';
         // if everything is ok, try to upload file
     } else {
-        $filename = uniqid() . "." . $fileType;
+        $filename = rand(100000000, 1000000000000) . time() . uniqid() . rand(100000000, 1000000000000) . "." . $fileType;
         $target_file = $target_dir . $filename;
         // Check if file already exists
         if (file_exists($target_file)) {
