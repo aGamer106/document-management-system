@@ -1,8 +1,12 @@
 <?php
 // Start the session
 session_start();
-// Only admin allowed on here
-if (($_SESSION['role'] == 'admin' || $_SESSION['role'] == 'adder') || $_SESSION['active'] != 1) {
+// Only active user allowed on here
+if ($_SESSION['active'] != 1) {
+    header('location: login.php');
+}
+// Only admin/adder allowed on here
+if ($_SESSION['role'] != 'admin' && $_SESSION['role'] != 'adder') {
     header('location: login.php');
 }
 // Set title
@@ -56,7 +60,7 @@ if (isset($_POST['submit'])) {
             // Instantiate Class
             include_once 'model/document.php';
             include_once 'contro/documentContro.php';
-            $document = new DocumentContro($_SESSION['userID'], $target_file);
+            $document = new DocumentContro($_SESSION['userID'], $target_file, $_POST['title'], $_POST['level'], date("Y/m/d"));
 
             // Running the code
             $document->document();
@@ -68,8 +72,26 @@ if (isset($_POST['submit'])) {
 ?>
 <!-- Form to allow the user to upload -->
 <form method="POST" enctype="multipart/form-data">
-    <input type="file" name="fileToUpload">
+    <!-- Title -->
+    <label for="title">Title</label>
+    <input type="text" id="title" name="title">
+    <!-- Username -->
+    <label for="level">level</label>
+    <select id="level" name="level">
+        <option>low</option>
+        <option>mid</option>
+        <option>high</option>
+    </select>
+    <!-- File -->
+    <label for="file">File</label>
+    <input type="file" id="file" name="fileToUpload">
+    <!-- Submit -->
     <input type="submit" value="Upload" name="submit">
+    <!--Error  -->
+    <?php if (isset($_SESSION['error'])) {
+        echo $_SESSION['error'];
+        unset($_SESSION['error']);
+    } ?>
 </form>
 <?php
 // Load the footer

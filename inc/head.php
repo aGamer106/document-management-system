@@ -24,7 +24,10 @@
                 <!-- Admin -->
                 <a href="account.php">Accounts</a>
             <?php } ?>
-            <a href="upload.php">Upload</a>
+            <?php if ($_SESSION['role'] == 'admin' || $_SESSION['role'] == 'adder') { ?>
+                <!-- Admin/Adder -->
+                <a href="upload.php">Upload</a>
+            <?php } ?>
             <a href="inc/logout.php">Logout</a>
             <!-- Not logged in view -->
         <?php } else { ?>
