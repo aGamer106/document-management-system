@@ -33,7 +33,9 @@ CREATE TABLE `document` (
   `filePath` varchar(100) NOT NULL,
   `title` varchar(100) NOT NULL,
   `level` varchar(20) NOT NULL,
-  `date` varchar(15) NOT NULL
+  `date` varchar(15) NOT NULL,
+  `editorID` int(11) DEFAULT NULL,
+  `editDate` varchar(15) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------

@@ -30,4 +30,26 @@ class Document extends Dbh
         $stmt = $this->connect()->prepare($sql);
         $stmt->execute([$file]);
     }
+    protected function getDocumentByPath($filePath)
+    {
+        $sql = 'SELECT * FROM `document` WHERE `filePath` = ?';
+        $stmt = $this->connect()->prepare($sql);
+        $stmt->execute([$filePath]);
+        $result = $stmt->fetch();
+        return $result;
+    }
+    protected function updateDocumentByID($userID, $file, $title, $level, $date, $documentID)
+    {
+        $sql = 'UPDATE `document` SET `editorID` = ?, `filePath` = ?, `title` = ?, `level` = ?, `editDate` = ? WHERE `documentID` = ?';
+        $stmt = $this->connect()->prepare($sql);
+        $stmt->execute([$userID, $file, $title, $level, $date, $documentID]);
+        header('location: view.php');
+    }
+    protected function updateDocumentByIDNoFile($userID, $title, $level, $date, $documentID)
+    {
+        $sql = 'UPDATE `document` SET `editorID` = ?, `title` = ?, `level` = ?, `editDate` = ? WHERE `documentID` = ?';
+        $stmt = $this->connect()->prepare($sql);
+        $stmt->execute([$userID, $title, $level, $date, $documentID]);
+        header('location: view.php');
+    }
 }

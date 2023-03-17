@@ -27,7 +27,7 @@ $results = $user->getAllInactiveUser();
 ?>
 <!--Error  -->
 <?php if (isset($_SESSION['error'])) {
-    echo '<p class="error span1">' . $_SESSION['error'] . '</p>';
+    echo '<p>' . $_SESSION['error'] . '</p>';
     unset($_SESSION['error']);
 } ?>
 <?php

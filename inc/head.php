@@ -27,11 +27,8 @@
             if ($_SESSION['role'] == 'admin' || $_SESSION['role'] == 'adder') { ?>
                 <!-- Admin/Adder -->
                 <a href="upload.php">Upload</a>
-            <?php }
-            if ($_SESSION['role'] != 'editor') { ?>
-                <!-- Edit cannot see this link -->
-                <a href="view.php">View</a>
             <?php } ?>
+            <a href="view.php">View</a>
             <a href="inc/logout.php">Logout</a>
             <!-- Not logged in view -->
         <?php } else { ?>
@@ -39,4 +36,5 @@
             <a href="register.php">Register</a>
         <?php } ?>
     </header>
+    <div id="below_header"></div>
     <main class="wrapper grid">

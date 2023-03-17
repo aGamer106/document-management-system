@@ -1,8 +1,8 @@
 <?php
 // Start the session
 session_start();
-// Only admin/view allowed on here
-if ($_SESSION['role'] != 'admin' && $_SESSION['role'] != 'viewer' && $_SESSION['role'] != 'adder') {
+// Logged on user allowed here
+if (!isset($_SESSION['logged_on'])) {
     header('location: login.php');
 }
 // Instantiate Class
@@ -23,6 +23,11 @@ if (isset($_POST['delete'])) {
         $_SESSION['error'] = 'File does not exist';
     }
 }
+// Edit document
+if (isset($_POST['edit'])) {
+    $filePath = $_POST['file'];
+    header('location: edit.php?filePath=' . $filePath);
+}
 // Adder can only view files they uploaded
 if ($_SESSION['role'] == 'adder') {
     $results = $document->getDocument($_SESSION['userID']);
@@ -36,8 +41,8 @@ $array[] = null;
 foreach ($results as $result) {
     $array[] = $result['filePath'];
 }
-$dir_path = 'document/';
 // retrieve all files in the specified directory path
+$dir_path = 'document/';
 $image_files = glob($dir_path . '*.{pdf,doc,docx,txt,png,jpeg,jpg}', GLOB_BRACE);
 // Set title
 $title = 'View files';
@@ -45,7 +50,7 @@ $title = 'View files';
 include_once 'inc/head.php';
 // Error
 if (isset($_SESSION['error'])) {
-    echo '<p class="error span1">' . $_SESSION['error'] . '</p>';
+    echo '<p>' . $_SESSION['error'] . '</p>';
     unset($_SESSION['error']);
 }
 // if there are any image files
@@ -58,17 +63,21 @@ if (count($image_files) > 0) {
             <!-- Check if the file is also in array -->
             <ul class="span3">
                 <form method="POST">
+                    <input type="hidden" value="<?= $image ?>" name="file">
                     <li>Document ID: <?= $results[$x]['documentID'] ?></li>
                     <li>Document Title: <?= $results[$x]['title'] ?></li>
                     <li>Document Level<?= $results[$x]['level'] ?></li>
                     <li>Upload Date: <?= $results[$x]['date'] ?></li>
-                    <a href="<?= $image ?>" class="btn green">View</a>
+                    <a href="<?= $image ?>">View</a>
                     <?php if ($_SESSION['role'] == 'admin' || $_SESSION['role'] == 'adder') { ?>
-                        <input type="hidden" value="<?= $image ?>" name="file">
-                        <!-- Submit -->
-                        <input type="submit" value="Delete" name="delete" class="btn red">
+                        <!-- Delete = Admin || Adder -->
+                        <input type="submit" value="Delete" name="delete">
+                    <?php }
+                    if ($_SESSION['role'] == 'admin' || $_SESSION['role'] == 'editor') { ?>
+                        <!-- Delete = Admin || Adder -->
+                        <input type="submit" value="Edit" name="edit">
+                    <?php } ?>
                 </form>
-            <?php } ?>
             </ul>
 <?php }
     }
