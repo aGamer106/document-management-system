@@ -25,4 +25,32 @@ class User extends Dbh
         $stmt = $this->connect()->prepare($sql);
         $stmt->execute([$userID]);
     }
+    protected function getAllUsers()
+    {
+        $sql = 'SELECT * FROM `user`';
+        $stmt = $this->connect()->prepare($sql);
+        $stmt->execute();
+        $result = $stmt->fetchAll();
+        return $result;
+    }
+    protected function deactiveUser($userID)
+    {
+        $sql = 'UPDATE `user` SET `active` = ? WHERE `userID` = ?';
+        $stmt = $this->connect()->prepare($sql);
+        $stmt->execute([0, $userID]);
+    }
+    protected function getUserByID($userID)
+    {
+        $sql = 'SELECT * FROM `user` WHERE `userID` = ?';
+        $stmt = $this->connect()->prepare($sql);
+        $stmt->execute([$userID]);
+        $result = $stmt->fetch();
+        return $result;
+    }
+    protected function updateMyProfile($username, $email, $mobile)
+    {
+        $sql = 'UPDATE `user` SET `username` = ?, `email` = ?, `mobile` = ? WHERE `userID` = ?';
+        $stmt = $this->connect()->prepare($sql);
+        $stmt->execute([$username, $email, $mobile, $_SESSION['userID']]);
+    }
 }

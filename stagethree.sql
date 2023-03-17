@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost
--- Generation Time: Mar 17, 2023 at 03:22 AM
+-- Generation Time: Mar 17, 2023 at 03:04 PM
 -- Server version: 10.4.27-MariaDB
 -- PHP Version: 8.1.12
 
@@ -61,10 +61,11 @@ CREATE TABLE `user` (
 --
 
 INSERT INTO `user` (`userID`, `username`, `password`, `firstName`, `lastName`, `email`, `mobile`, `role`, `active`) VALUES
-(1, 'admin', '12345', 'Ryan', 'Smith', 'ryan@gmail.com', 2147483647, 'admin', 1),
-(2, 'add', '12345', 'Sophia', 'Martinez', 'sophia@gmail.com', 12345, 'adder', 1),
-(3, 'edit', '12345', 'Ethan', 'Nguyen', 'ethan@gmail.com', 12345, 'editor', 1),
-(4, 'view', '12345', 'Olivia', 'Patel', 'olivia@gmail.com', 123, 'viewer', 1);
+(1, 'admin', '12345', 'Ryan', 'Smith', 'ryan@gmail.com', 7123456, 'admin', 1),
+(4, 'add', '12345', 'Olivia', 'Emma', 'Olivia@gmail.com', 12345, 'adder', 1),
+(5, 'edit', '12345', 'Ethan', 'David', 'Ethan@gmail.com', 12345, 'editor', 1),
+(6, 'view', '12345', 'Ava', 'Sophia', 'Ava@gmail.com', 123, 'viewer', 1);
+
 --
 -- Indexes for dumped tables
 --
@@ -89,13 +90,13 @@ ALTER TABLE `user`
 -- AUTO_INCREMENT for table `document`
 --
 ALTER TABLE `document`
-  MODIFY `documentID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `documentID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1;
 
 --
 -- AUTO_INCREMENT for table `user`
 --
 ALTER TABLE `user`
-  MODIFY `userID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1;
+  MODIFY `userID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

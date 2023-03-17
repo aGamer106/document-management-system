@@ -7,6 +7,10 @@ $title = 'Edit file';
 if ($_SESSION['role'] != 'admin' && $_SESSION['role'] != 'editor') {
     header('location: login.php');
 }
+// Only active user allowed on here
+if ($_SESSION['active'] != 1) {
+    header('location: login.php');
+}
 // Check if they got here by GET
 if (!$_GET['filePath']) {
     header('location: login.php');

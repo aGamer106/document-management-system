@@ -5,6 +5,10 @@ session_start();
 if (!isset($_SESSION['logged_on'])) {
     header('location: login.php');
 }
+// Only active user allowed on here
+if ($_SESSION['active'] != 1) {
+    header('location: login.php');
+}
 // Instantiate Class
 include_once 'model/document.php';
 include_once 'contro/documentContro.php';

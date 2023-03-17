@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/mobile.css" media="only screen and (max-width: 1000px)">
     <link rel="stylesheet" href="css/desktop.css" media="only screen and (min-width: 1000px)">
+    <script src="js/main.js" defer></script>
     <title><?= $title ?></title>
 </head>
 
@@ -23,12 +24,14 @@
             if ($_SESSION['role'] == 'admin') { ?>
                 <!-- Admin -->
                 <a href="account.php">Accounts</a>
+                <a href="users.php">Users</a>
             <?php }
             if ($_SESSION['role'] == 'admin' || $_SESSION['role'] == 'adder') { ?>
                 <!-- Admin/Adder -->
                 <a href="upload.php">Upload</a>
             <?php } ?>
             <a href="view.php">View</a>
+            <a href="profile.php">Profile</a>
             <a href="inc/logout.php">Logout</a>
             <!-- Not logged in view -->
         <?php } else { ?>
