@@ -1,1 +1,62 @@
 /* This is where main CSS goes */
+.btn {
+  padding: 5px 20px;
+  border-radius: 0;
+  border: 1px solid black;
+  color: white;
+  transition: 400ms;
+  cursor: pointer;
+  margin-block: 10px;
+  height: 50px;
+  font-size: 1.3rem;
+  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+.red {
+  background: rgb(255, 50, 50);
+}
+.red:hover {
+  background: rgb(215, 16, 16);
+}
+.green {
+  background: rgb(49, 210, 49);
+}
+.green:hover {
+  background: rgb(14, 155, 14);
+}
+form {
+  border: 1px solid black;
+  grid-column: span 12;
+  padding: 20px;
+  width: clamp(150px, 95%, 500px);
+  margin: auto;
+}
+label {
+  display: block;
+  margin-block-start: 20px;
+  text-transform: capitalize;
+}
+label::after {
+  content: ":";
+}
+input,
+select {
+  padding: 5px;
+  width: 100%;
+  display: block;
+  height: 50px;
+}
+form li {
+  margin-block: 5px;
+}
+.error {
+    border: 1px solid red;
+    width: clamp(150px, 95%, 500px);
+    margin: auto;
+    color: white;
+    background: rgb(255, 50, 50);
+    text-align: center;
+}

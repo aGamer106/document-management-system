@@ -45,7 +45,7 @@ $title = 'View files';
 include_once 'inc/head.php';
 // Error
 if (isset($_SESSION['error'])) {
-    echo $_SESSION['error'];
+    echo '<p class="error span1">' . $_SESSION['error'] . '</p>';
     unset($_SESSION['error']);
 }
 // if there are any image files
@@ -57,18 +57,18 @@ if (count($image_files) > 0) {
             $x = $x - 1; ?>
             <!-- Check if the file is also in array -->
             <ul class="span3">
-                <li>Document ID: <?= $results[$x]['documentID'] ?></li>
-                <li>Document Title: <?= $results[$x]['title'] ?></li>
-                <li>Document Level<?= $results[$x]['level'] ?></li>
-                <li>Upload Date: <?= $results[$x]['date'] ?></li>
-                <li><a href="<?= $image ?>">View</a></li>
-                <?php if ($_SESSION['role'] == 'admin' || $_SESSION['role'] == 'adder') { ?>
-                    <form method="POST">
+                <form method="POST">
+                    <li>Document ID: <?= $results[$x]['documentID'] ?></li>
+                    <li>Document Title: <?= $results[$x]['title'] ?></li>
+                    <li>Document Level<?= $results[$x]['level'] ?></li>
+                    <li>Upload Date: <?= $results[$x]['date'] ?></li>
+                    <a href="<?= $image ?>" class="btn green">View</a>
+                    <?php if ($_SESSION['role'] == 'admin' || $_SESSION['role'] == 'adder') { ?>
                         <input type="hidden" value="<?= $image ?>" name="file">
                         <!-- Submit -->
-                        <input type="submit" value="Delete" name="delete">
-                    </form>
-                <?php } ?>
+                        <input type="submit" value="Delete" name="delete" class="btn red">
+                </form>
+            <?php } ?>
             </ul>
 <?php }
     }

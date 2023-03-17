@@ -85,10 +85,10 @@ if (isset($_POST['submit'])) {
     <label for="file">File</label>
     <input type="file" id="file" name="fileToUpload">
     <!-- Submit -->
-    <input type="submit" value="Upload" name="submit">
+    <input type="submit" value="Upload" name="submit" class="btn green">
     <!--Error  -->
     <?php if (isset($_SESSION['error'])) {
-        echo $_SESSION['error'];
+        echo '<p class="error span1">' . $_SESSION['error'] . '</p>';
         unset($_SESSION['error']);
     } ?>
 </form>

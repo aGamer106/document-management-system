@@ -64,10 +64,10 @@ include_once 'inc/head.php';
         <option>Admin</option>
     </select>
     <!-- Submit -->
-    <input type="submit" value="Register" name="register">
+    <input type="submit" value="Register" name="register" class="btn green">
     <!--Error  -->
     <?php if (isset($_SESSION['error'])) {
-        echo $_SESSION['error'];
+        echo '<p class="error span1">' . $_SESSION['error'] . '</p>';
         unset($_SESSION['error']);
     } ?>
 </form>

@@ -35,10 +35,10 @@ include_once 'inc/head.php';
     <label for="password">Password</label>
     <input type="password" id="password" name="password">
     <!-- Submit -->
-    <input type="submit" value="Login" name="login">
+    <input type="submit" value="Login" name="login" class="btn green">
     <!--Error  -->
     <?php if (isset($_SESSION['error'])) {
-        echo $_SESSION['error'];
+        echo '<p class="error span1">' . $_SESSION['error'] . '</p>';
         unset($_SESSION['error']);
     } ?>
 </form>
