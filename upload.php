@@ -20,15 +20,9 @@ if (isset($_POST['submit'])) {
     $uploadOk = 1;
     $fileType = strtolower(pathinfo($target_file, PATHINFO_EXTENSION));
 
-    // Check if file already exists
-    if (file_exists($target_file)) {
-        echo "Sorry, file already exists.";
-        $uploadOk = 0;
-    }
-
     // Check file size
     if ($_FILES["fileToUpload"]["size"] > 15000000) {
-        echo "Sorry, your file is too large.";
+        $_SESSION['error'] = 'Sorry, your file is too large max is 15mb';
         $uploadOk = 0;
     }
 
@@ -42,19 +36,24 @@ if (isset($_POST['submit'])) {
         $fileType != "jpeg" &&
         $fileType != "jpg"
     ) {
-        echo "Sorry, pdf, doc, docx, txt, png, jpeg and jpg files are allowed.";
+        $_SESSION['error'] = 'Sorry, pdf, doc, docx, txt, png, jpeg and jpg files are allowed';
         $uploadOk = 0;
     }
 
     // Check if $uploadOk is set to 0 by an error
     if ($uploadOk == 0) {
-        echo "Sorry, your file was not uploaded.";
+        $_SESSION['error'] = 'Sorry, your file was not uploaded';
         // if everything is ok, try to upload file
     } else {
         $filename = uniqid() . "." . $fileType;
         $target_file = $target_dir . $filename;
+        // Check if file already exists
+        if (file_exists($target_file)) {
+            $_SESSION['error'] = 'Sorry, there was an error uploading your file';
+            $uploadOk = 0;
+        }
         if (move_uploaded_file($_FILES["fileToUpload"]["tmp_name"], $target_file)) {
-            echo "The file " . htmlspecialchars(basename($_FILES["fileToUpload"]["name"])) . " has been uploaded.";
+            $_SESSION['error'] = 'The file ' . htmlspecialchars(basename($_FILES["fileToUpload"]["name"])) . ' has been uploaded';
 
             // Store file path and user in database
             // Instantiate Class
@@ -65,7 +64,7 @@ if (isset($_POST['submit'])) {
             // Running the code
             $document->document();
         } else {
-            echo "Sorry, there was an error uploading your file.";
+            $_SESSION['error'] = 'Sorry, there was an error uploading your file';
         }
     }
 }
