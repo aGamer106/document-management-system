@@ -2,8 +2,8 @@
 .btn {
   padding: 5px 20px;
   border-radius: 0;
-  border: 1px solid black;
-  color: white;
+  border: 1px solid var(--black);
+  color: var(--white);
   transition: 400ms;
   cursor: pointer;
   margin-block: 10px;
@@ -16,19 +16,19 @@
   text-decoration: none;
 }
 .red {
-  background: rgb(255, 50, 50);
+  background: var(--red);
 }
 .red:hover {
-  background: rgb(215, 16, 16);
+  background: var(--redHover);
 }
 .green {
-  background: rgb(49, 210, 49);
+  background: var(--green);
 }
 .green:hover {
-  background: rgb(14, 155, 14);
+  background: var(--greenHover);
 }
 form {
-  border: 1px solid black;
+  border: 1px solid var(--black);
   grid-column: span 12;
   padding: 20px;
   width: clamp(150px, 95%, 500px);
@@ -53,10 +53,26 @@ form li {
   margin-block: 5px;
 }
 .error {
-    border: 1px solid red;
-    width: clamp(150px, 95%, 500px);
-    margin: auto;
-    color: white;
-    background: rgb(255, 50, 50);
-    text-align: center;
+  border: 1px solid var(--red);
+  width: clamp(150px, 95%, 500px);
+  margin: auto;
+  color: var(--white);
+  background: rgb(255, 50, 50);
+  text-align: center;
+}
+header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  height: 50px;
+  background: var(--black);
+}
+header a {
+  text-decoration: none;
+  font-size: 20px;
+  color: var(--white);
+}
+header a:hover {
+  text-decoration: underline;
 }

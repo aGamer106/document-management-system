@@ -6,12 +6,16 @@
 }
 
 :root {
-  /* --red: red; */
+  --white: white;
+  --black: black;
+  --green: rgb(62, 217, 98);
+  --red: rgb(219, 54, 54);
+  --greenHover: rgb(25, 180, 61);
+  --redHover: rgb(193, 23, 23);
 }
 
 .wrapper {
   width: clamp(200px, 100%, 1400px);
-  /* background: var(--red); */
   margin: auto;
 }
 
