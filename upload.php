@@ -36,7 +36,7 @@ if (isset($_POST['submit'])) {
         $fileType != "jpeg" &&
         $fileType != "jpg"
     ) {
-        $_SESSION['error'] = 'Sorry, pdf, doc, docx, txt, png, jpeg and jpg files are allowed';
+        $_SESSION['error'] = 'Sorry, only pdf, doc, docx, txt, png, jpeg and jpg files are allowed';
         $uploadOk = 0;
     }
 

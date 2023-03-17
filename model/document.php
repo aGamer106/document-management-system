@@ -16,13 +16,18 @@ class Document extends Dbh
             $stmt->execute();
             $result = $stmt->fetchAll();
             return $result;
-        }
-        else {
+        } else {
             $sql = 'SELECT * FROM `document` WHERE `userID` = ? ORDER BY `documentID` DESC';
             $stmt = $this->connect()->prepare($sql);
             $stmt->execute([$userID]);
             $result = $stmt->fetchAll();
             return $result;
         }
+    }
+    protected function deleteDocumentById($file)
+    {
+        $sql = 'DELETE FROM `document` WHERE `filePath` = ?';
+        $stmt = $this->connect()->prepare($sql);
+        $stmt->execute([$file]);
     }
 }

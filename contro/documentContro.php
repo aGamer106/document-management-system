@@ -24,4 +24,8 @@ class DocumentContro extends Document
     {
         return $this->getAllDocument($userID);
     }
+    public function deleteDocument($file)
+    {
+        $this->deleteDocumentById($file);
+    }
 }
