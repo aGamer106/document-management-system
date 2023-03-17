@@ -15,10 +15,10 @@
   margin: auto;
 }
 
-.grid {
+/* .grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-}
+} */
 
 .span1,
 .span2,
