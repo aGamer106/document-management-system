@@ -45,9 +45,9 @@ if ($uploadOk == 0) {
         include_once 'contro/documentContro.php';
         if ($edit == true) {
             $document = new DocumentContro($_SESSION['userID'], $target_file, $_POST['title'], $_POST['level'], date("Y/m/d"), $documentID);
-            if (file_exists($target_file)) {
-                if (unlink($target_file)) {
-                    $_SESSION['error'] = 'File deleted';
+            if (file_exists($_GET['filePath'])) {
+                if (unlink($_GET['filePath'])) {
+                    $_SESSION['error'] = 'File  updated';
                 } else {
                     $_SESSION['error'] = 'Error deleting file';
                 }
