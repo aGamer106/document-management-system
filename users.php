@@ -25,38 +25,44 @@ if (isset($_POST['deactivate'])) {
 }
 $results = $user->getAllUser();
 ?>
-<input type="text" id="searchBar" placeholder="Search...">
-<table class="span1">
-    <thead>
-        <tr>
-            <th>User ID</th>
-            <th>Name</th>
-            <th>Username</th>
-            <th>Email</th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody id="table-body">
-        <?php foreach ($results as $result) { ?>
-            <tr>
-                <td><?= $result['userID'] ?></td>
-                <td><?= $result['firstName'] . ' ' . $result['lastName'] ?></td>
-                <td><?= $result['username'] ?></td>
-                <td><?= $result['email'] ?></td>
-                <td>
-                    <form method="POST">
-                        <input type="hidden" name="userID" value="<?= $result['userID'] ?>">
-                        <?php if ($result['active'] == 0) { ?>
-                            <input type="submit" value="Activate" name="activate">
-                        <?php } else { ?>
-                            <input type="submit" value="De-activate" name="deactivate">
-                        <?php } ?>
-                    </form>
-                </td>
-            </tr>
-        <?php } ?>
-    </tbody>
-</table>
+
+
+
+
+<div class="user-table-container">
+  <input type="text" id="searchBar" placeholder="Search...">
+  <table class="user-table-styling">
+      <thead>
+          <tr>
+              <th>User ID</th>
+              <th>Name</th>
+              <th>Username</th>
+              <th>Email</th>
+              <th></th>
+          </tr>
+      </thead>
+      <tbody>
+          <?php foreach ($results as $result) { ?>
+              <tr>
+                  <td><?= $result['userID'] ?></td>
+                  <td><?= $result['firstName'] . ' ' . $result['lastName'] ?></td>
+                  <td><?= $result['username'] ?></td>
+                  <td><?= $result['email'] ?></td>
+                  <td>
+                      <form method="POST">
+                          <input type="hidden" name="userID" value="<?= $result['userID'] ?>">
+                          <?php if ($result['active'] == 0) { ?>
+                              <input type="submit"  id="accept" value="Activate" name="activate">
+                          <?php } else { ?>
+                              <input type="submit"  id="decline" value="De-activate" name="deactivate">
+                          <?php } ?>
+                      </form>
+                  </td>
+              </tr>
+          <?php } ?>
+      </tbody>
+  </table>
+</div>
 <?php
 // Load the footer
 include_once 'inc/foot.php';

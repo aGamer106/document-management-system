@@ -65,24 +65,31 @@ if (count($image_files) > 0) {
             $x = array_search($image, $array);
             $x = $x - 1; ?>
             <!-- Check if the file is also in array -->
-            <ul class="span3">
-                <form method="POST">
-                    <input type="hidden" value="<?= $image ?>" name="file">
-                    <li>Document ID: <?= $results[$x]['documentID'] ?></li>
-                    <li>Document Title: <?= $results[$x]['title'] ?></li>
-                    <li>Document Level<?= $results[$x]['level'] ?></li>
-                    <li>Upload Date: <?= $results[$x]['date'] ?></li>
-                    <a href="<?= $image ?>">View</a>
+  <div class="view-styling-container">
+    <form method="POST"  class="view-styling">
+      <div class="document-information-styling"> 
+        <table style="width: 100%;">
+      <input type="hidden" value="<?= $image ?>" name="file">
+      <tr><strong><td>Document ID:</td></strong> <td>  <?= $results[$x]['documentID'] ?></td></tr>
+        <tr><strong><td>Document Title:</td></strong> <td> <?= $results[$x]['title'] ?></td></tr>
+          <tr><strong><td>Document Level:</td></strong> <td><?= $results[$x]['level'] ?></td></tr>
+            <tr><strong><td>Upload Date:</td></strong>  <td><?= $results[$x]['date'] ?></td></tr>
+    </table>
+      </div><br>
+
+                    <div class="flex-btn">
+      <a  id="view-btn" href="<?= $image ?>">View</a>
                     <?php if ($_SESSION['role'] == 'admin' || $_SESSION['role'] == 'adder') { ?>
                         <!-- Delete = Admin || Adder -->
-                        <input type="submit" value="Delete" name="delete">
+                        <input id="decline" type="submit" value="Delete" name="delete"> 
                     <?php }
                     if ($_SESSION['role'] == 'admin' || $_SESSION['role'] == 'editor') { ?>
                         <!-- Delete = Admin || Adder -->
-                        <input type="submit" value="Edit" name="edit">
+                        <input type="submit"  id="edit"  value="Edit" name="edit">
                     <?php } ?>
+                    </div> 
                 </form>
-            </ul>
+                    </div>
 <?php }
     }
 }

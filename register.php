@@ -33,41 +33,42 @@ $title = 'Register';
 // Load the header
 include_once 'inc/head.php';
 ?>
-<form action="<?php $_SERVER['PHP_SELF'] ?>" method="POST">
+<form action="<?php $_SERVER['PHP_SELF'] ?>" method="POST"  id="Login-form-design" class="registration">
     <!-- Username -->
-    <label for="username">Username</label>
-    <input type="text" id="username" name="username">
+    <label for="username">Username</label><br>
+    <input type="text" id="username" name="username" required><br>
     <!-- Password  -->
-    <label for="password">Password</label>
-    <input type="password" id="password" name="password">
+    <label for="password">Password</label><br>
+    <input type="password" id="password" name="password" required><br>
     <!-- Password Confirm -->
-    <label for="passwordConfirm">Password Confirm</label>
-    <input type="password" id="passwordConfirm" name="passwordConfirm">
+    <label for="passwordConfirm">Password Confirm</label><br>
+    <input type="password" id="passwordConfirm" name="passwordConfirm" required><br>
     <!-- First Name -->
-    <label for="firstName">First Name</label>
-    <input type="text" id="firstName" name="firstName">
+    <label for="firstName">First Name</label><br>
+    <input type="text" id="firstName" name="firstName" required><br>
     <!-- Last Name -->
-    <label for="lastName">Last Name</label>
-    <input type="text" id="lastName" name="lastName">
+    <label for="lastName">Last Name</label><br>
+    <input type="text" id="lastName" name="lastName" required><br>
     <!-- Email -->
-    <label for="email">Email</label>
-    <input type="email" id="email" name="email">
+    <label for="email">Email</label><br>
+    <input type="email" id="email" name="email" required><br>
     <!-- Mobile -->
-    <label for="mobile">Mobile</label>
-    <input type="number" id="mobile" name="mobile">
+    <label for="mobile">Mobile</label><br>
+    <input type="number" id="mobile" name="mobile" required><br>
     <!-- Role -->
-    <label for="role">Role</label>
+    <label required for="role">Role</label><br>
     <select id="role" name="role">
         <option>Editor</option>
         <option>Viewer</option>
         <option>Adder</option>
         <option>Admin</option>
-    </select>
+    </select><br>
     <!-- Submit -->
-    <input type="submit" value="Register" name="register">
+    <button type="submit" id="submit" name="register" style="margin-bottom:5px"value="Reset form" onclick="myFunction()">Register</button><br>
+    <p id="error" style="margin-bottom:200px"></p>
     <!--Error  -->
     <?php if (isset($_SESSION['error'])) {
-        echo '<p>' . $_SESSION['error'] . '</p>';
+        echo $_SESSION['error'];
         unset($_SESSION['error']);
     } ?>
 </form>
