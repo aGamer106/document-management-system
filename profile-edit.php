@@ -21,26 +21,37 @@ if (isset($_POST['update'])) {
     header('location: profile.php');
 }
 ?>
+
+
+
+<h1 style="text-align: center; background-color: grey; color: white;"> PROFILE</h1>
 <form method="POST">
-    <label for="username">Username</label>
-    <input type="text" id="username" name="username" value="<?= $result['username'] ?>">
-    <!-- Email  -->
-    <label for="email">Email</label>
-    <input type="email" id="email" name="email" value="<?= $result['email'] ?>">
-    <!-- Mobile  -->
-    <label for="mobile">Mobile</label>
-    <input type="mobile" id="mobile" name="mobile" value="<?= $result['mobile'] ?>">
-    <!-- Password  -->
-    <label for="password">Confirm password</label>
-    <input type="password" id="password" name="password">
-    <!-- Submit -->
-    <input type="submit" value="Update" name="update">
-    <!--Error  -->
-    <?php if (isset($_SESSION['error'])) {
+<div class="edit-table-styling">
+<table>
+      <tr>
+        <th rowspan="3"> <img  class="image-wrap" src="exchangerate.jpg" alt="Pineapple" style="margin-top:20px ; margin-bottom: 20px;"><br>
+        <input type="file" id="file" name="fileToUpload"  style=" margin-bottom: 20px; font-size: large;">
+    </th>
+        <td> <label for="email">Email</label><br>
+    <input type="email" id="email" class="input-styling" name="email" value="<?= $result['email'] ?>"></td>
+      </tr>
+      <tr>
+        <td> <label for="mobile">Mobile</label><br>
+    <input type="mobile" id="mobile" class="input-styling" name="mobile" value="<?= $result['mobile'] ?>"></td>
+      </tr>
+      <tr>
+        <td><label for="password">Confirm password</label><br>
+    <input type="password" id="password" class="input-styling" name="password"></td>
+      </tr>
+    </table>
+    <div class="update">
+    <input id="submit" type="submit" value="Update" name="update">
+  </div></div>
+  <?php if (isset($_SESSION['error'])) {
         echo '<p>' . $_SESSION['error'] . '</p>';
         unset($_SESSION['error']);
     } ?>
-</form>
+  </form>
 <?php
 // Load the footer
 include_once 'inc/foot.php';
