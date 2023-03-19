@@ -38,7 +38,7 @@
             <ul>
                 <li><a href="view.php">View</a></li>
                 <li><a href="profile.php">Profile</a></li>
-                <li><a href="logout.php">Logout</a></li>
+                <li><a href="inc/logout.php">Logout</a></li>
             </ul>
             <!-- Not logged in view -->
         <?php } else { ?>
