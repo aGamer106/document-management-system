@@ -31,7 +31,7 @@ class LoginContro extends Login
         }
 
         // Verify password matches, in this case password is not hashed
-        if ($this->password != $result['password']) {
+        if (!password_verify($this->password, $result['password'])) {
             $_SESSION['error'] = 'Password not matching';
             header('location: login.php');
             exit();

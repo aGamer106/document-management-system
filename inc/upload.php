@@ -37,7 +37,7 @@ if ($uploadOk == 0) {
         $uploadOk = 0;
     }
     if (move_uploaded_file($_FILES["fileToUpload"]["tmp_name"], $target_file)) {
-        $_SESSION['error'] = 'The file ' . htmlspecialchars(basename($_FILES["fileToUpload"]["name"])) . ' has been uploaded';
+        $_SESSION['error'] = 'Your file has been uploaded';
 
         // Store file path and user in database
         // Instantiate Class

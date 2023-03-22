@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost
--- Generation Time: Mar 17, 2023 at 03:04 PM
+-- Generation Time: Mar 21, 2023 at 12:58 AM
 -- Server version: 10.4.27-MariaDB
 -- PHP Version: 8.1.12
 
@@ -41,6 +41,19 @@ CREATE TABLE `document` (
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `timeline`
+--
+
+CREATE TABLE `timeline` (
+  `action_ID` int(11) NOT NULL,
+  `action_name` varchar(10) NOT NULL,
+  `action_userID` int(11) NOT NULL,
+  `action_documentID` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `user`
 --
 
@@ -51,7 +64,7 @@ CREATE TABLE `user` (
   `firstName` varchar(50) NOT NULL,
   `lastName` varchar(50) NOT NULL,
   `email` varchar(100) NOT NULL,
-  `mobile` int(15) NOT NULL,
+  `mobile` int(25) NOT NULL,
   `role` varchar(10) NOT NULL,
   `active` int(11) NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
@@ -61,10 +74,10 @@ CREATE TABLE `user` (
 --
 
 INSERT INTO `user` (`userID`, `username`, `password`, `firstName`, `lastName`, `email`, `mobile`, `role`, `active`) VALUES
-(1, 'admin', '12345', 'Ryan', 'Smith', 'ryan@gmail.com', 7123456, 'admin', 1),
-(4, 'add', '12345', 'Olivia', 'Emma', 'Olivia@gmail.com', 12345, 'adder', 1),
-(5, 'edit', '12345', 'Ethan', 'David', 'Ethan@gmail.com', 12345, 'editor', 1),
-(6, 'view', '12345', 'Ava', 'Sophia', 'Ava@gmail.com', 123, 'viewer', 1);
+(1, 'admin', '$2y$10$m8Dvj.ZxpS.0WLbDy4ZPUesEulwBQcXrLUDBIhfi85rrVu0ic7w76', 'Ryan', 'Smith', 'ryan@gmail.com', 7123456, 'admin', 1),
+(2, 'add', '$2y$10$m8Dvj.ZxpS.0WLbDy4ZPUesEulwBQcXrLUDBIhfi85rrVu0ic7w76', 'Olivia', 'Emma', 'Olivia@gmail.com', 12345, 'adder', 1),
+(3, 'edit', '$2y$10$m8Dvj.ZxpS.0WLbDy4ZPUesEulwBQcXrLUDBIhfi85rrVu0ic7w76', 'Ethan', 'David', 'Ethan@gmail.com', 12345, 'editor', 1),
+(4, 'view', '$2y$10$m8Dvj.ZxpS.0WLbDy4ZPUesEulwBQcXrLUDBIhfi85rrVu0ic7w76', 'Ava', 'Sophia', 'Ava@gmail.com', 123, 'viewer', 0);
 
 --
 -- Indexes for dumped tables
@@ -75,6 +88,12 @@ INSERT INTO `user` (`userID`, `username`, `password`, `firstName`, `lastName`, `
 --
 ALTER TABLE `document`
   ADD PRIMARY KEY (`documentID`);
+
+--
+-- Indexes for table `timeline`
+--
+ALTER TABLE `timeline`
+  ADD PRIMARY KEY (`action_ID`);
 
 --
 -- Indexes for table `user`
@@ -93,10 +112,16 @@ ALTER TABLE `document`
   MODIFY `documentID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1;
 
 --
+-- AUTO_INCREMENT for table `timeline`
+--
+ALTER TABLE `timeline`
+  MODIFY `action_ID` int(11) NOT NULL AUTO_INCREMENT;
+
+--
 -- AUTO_INCREMENT for table `user`
 --
 ALTER TABLE `user`
-  MODIFY `userID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `userID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

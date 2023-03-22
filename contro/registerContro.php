@@ -30,18 +30,33 @@ class RegisterContro extends Register
 
         // Check all field are filled
         if (empty($this->username) || empty($this->password) || empty($this->passwordConfirm) || empty($this->firstName) || empty($this->lastName) || empty($this->email) || empty($this->mobile) || empty($this->role)) {
-            $_SESSION['error'] = 'Please make sure all field are filled';
+            $_SESSION['error'] = 'Please make sure all fields are filled';
             header('location: register.php');
             exit();
         }
 
         // Verify that the password matches
         if ($this->password != $this->passwordConfirm) {
-            $_SESSION['error'] = 'Password not matching';
+            $_SESSION['error'] = 'Passwords do not match';
             header('location: register.php');
             exit();
         }
 
-        $this->registerUser($this->username, $this->password, $this->firstName, $this->lastName, $this->email, $this->mobile, $this->role);
+        // Check if the username already exists
+        if ($result) {
+            $_SESSION['error'] = 'Username already exists';
+            header('location: register.php');
+            exit();
+        }
+
+        $passwordHash = password_hash($this->password, PASSWORD_DEFAULT);
+        $this->registerUser($this->username, $passwordHash, $this->firstName, $this->lastName, $this->email, $this->mobile, $this->role);
+        $_SESSION['success'] = 'Registration successful';
+        header('location: login.php');
+        exit();
+
+        // Redirect if successful
+//        header('location: login.php');
     }
+
 }

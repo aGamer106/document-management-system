@@ -5,15 +5,9 @@ session_start();
 $title = 'Home';
 // Load the header
 include_once 'inc/head.php';
-?>
-<h1>Home page</h1>
-<?php
-    if (isset($_SESSION['logged_on'])) {
-        echo '<p>Welcome back ' . $_SESSION['user_username'] . '</p>';
-    }
+// Load the footer
 ?>
 
 <?php
-// Load the footer
 include_once 'inc/foot.php';
 ?>

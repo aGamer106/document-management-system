@@ -2,7 +2,7 @@
 // Start the session
 session_start();
 if (!isset($_SESSION['logged_on'])) {
-    header('location: login.php');
+  header('location: login.php');
 }
 // Set title
 $title = 'Profile';
@@ -14,26 +14,52 @@ include_once 'contro/userContro.php';
 $user = new UserContro();
 $result = $user->getUser($_SESSION['userID']);
 ?>
- <h1 style="text-align: center; background-color: grey; color: white;"> PROFILE</h1>
-    <div class="profile-styling-container">
-        <div class="profile-image-styling">
-            <img  class="image-wrap" src="exchangerate.jpg" alt="Pineapple"><br>
-        </div>
-     
-        <div class="user-info">
-          <table>
-  <tr><strong style="padding-right: 20px; font-size: x-large;"><td>User ID</td></strong> <td><?= $result['userID'] ?></td></tr>
-  <tr><strong style="padding-right: 20px; font-size: x-large;"><td>Username</td> </strong> <td><?= $result['username'] ?></td></tr>
-  <tr><strong style="padding-right: 20px; font-size: x-large;"><td>Fisrt Name</td></strong> <td><?= $result['firstName'] ?></td></tr>
-  <tr><strong style="padding-right: 20px; font-size: x-large;"><td>Last Name</td></strong><td><?= $result['lastName'] ?></td></tr>
-  <tr><strong style="padding-right: 20px; font-size: x-large;"><td>Email</td></strong> <td> <?= $result['email'] ?></td></tr>
-  <tr><strong style="padding-right: 20px; font-size: x-large;"><td>Mobile</td></strong> <td> <?= $result['mobile'] ?></td> </tr>
-  <tr><strong style="padding-right: 20px; font-size: x-large;"><td>Role</td></strong> <td> <?= $result['role'] ?></td> </tr>
-</table>
-  <div id="profile-edit" ><p> <a href="profile-edit.php">Edit</a></p></div>
+<div class="profile-page">
+  <div class="between">
+    <h1>My Account:</h1>
+    <a href="profile-edit.php" class="btn black">Edit Profile</a>
+  </div>
+  <div class="profile grid-2-2">
+    <div class="box">
+      <p>User ID:</p>
+      <p><?= $result['userID'] ?></p>
     </div>
-    </div></div>
-
+    <div class="box">
+      <p>Username:</p>
+      <p><?= $result['username'] ?></p>
+    </div>
+    <div class="box">
+      <p>First Name:</p>
+      <p><?= $result['firstName'] ?></p>
+    </div>
+    <div class="box">
+      <p>Last Name:</p>
+      <p><?= $result['lastName'] ?></p>
+    </div>
+    <div class="box">
+      <p>Email:</p>
+      <p class="email"><?= $result['email'] ?></p>
+    </div>
+    <div class="box">
+      <p>Mobile:</p>
+      <p><?= $result['mobile'] ?></p>
+    </div>
+    <div class="box">
+      <p>Role:</p>
+      <p><?= $result['role'] ?></p>
+    </div>
+    <div class="box">
+      <p>account: </p>
+      <p>
+        <?php if ($result['active'] == 1) { ?>
+          active
+        <?php } else { ?>
+          in-active
+        <?php } ?>
+      </p>
+    </div>
+  </div>
+</div>
 <?php
 // Load the footer
 include_once 'inc/foot.php';

@@ -23,6 +23,7 @@ class UserContro extends User
     public function deactive($userID)
     {
         $this->deactiveUser($userID);
+        $_SESSION['error'] = 'User ' . $userID . ' de-activated';
     }
     public function getUser($userID)
     {
@@ -49,7 +50,7 @@ class UserContro extends User
 
         // Verify password matches
         // if (!password_verify($password, $result['password'])) {
-            if ($password != $result['password']) {
+        if ($password != $result['password']) {
             $_SESSION['error'] = 'Incorrect password';
             header('location: profile-edit.php');
             exit();

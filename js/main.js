@@ -1,31 +1,15 @@
-// Get search bar
-let searchInput = document.querySelector("#searchBar");
-// Get table
-let tableBody = document.querySelector("#table-body");
+let burger = document.querySelector(".burger");
+let nav = document.querySelector("nav");
+let isOpen = 0;
 
-// Event to run function
-searchInput.addEventListener("keyup", filterTable);
+burger.addEventListener("click", toggleMenu);
 
-// Function for filter
-function filterTable() {
-  let filterValue = searchInput.value.toLowerCase();
-  let rows = tableBody.getElementsByTagName("tr");
-
-  for (let i = 0; i < rows.length; i++) {
-    const cells = rows[i].getElementsByTagName("td");
-    let match = false;
-
-    for (let j = 0; j < cells.length; j++) {
-      if (cells[j].innerHTML.toLowerCase().indexOf(filterValue) > -1) {
-        match = true;
-        break;
-      }
-    }
-
-    if (match) {
-      rows[i].style.display = "";
-    } else {
-      rows[i].style.display = "none";
-    }
+function toggleMenu() {
+  if (isOpen == 0) {
+    nav.classList.add("active");
+    isOpen = 1;
+  } else {
+    nav.classList.remove("active");
+    isOpen = 0;
   }
 }

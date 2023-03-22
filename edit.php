@@ -50,34 +50,35 @@ foreach ($myFiles as $myFile) {
     $new_array[] = $filePath;
     if (in_array($myFile, $new_array)) {
 ?>
- <div class="title"><h3>Update Document</h3></div>
- <form method="POST" enctype="multipart/form-data">
-    <div id="Upload-page" class="registration">
-      <div class="current-document"> <a href="<?= $filePath ?>">View current document</a> </div><br><br><br>
-    <input type="hidden" name="documentID" value="<?= $file['documentID'] ?>"><br>
-    <label for="title">Title</label><br>
-    <input type="text" value="<?= $file['title'] ?>" name="title" id="title"><br>
-    <label for="level">level</label><br>
-    <select id="level" name="level" >
-        <option>low</option>
-        <option>mid</option>
-        <option>high</option>
-    </select><br>
-    <label for="newFile">Are you updating the file as well?</label><br>
-    <select id="newFile" name="newFile"  style="margin-bottom:50px ;">
-        <option>Yes</option>
-        <option>No</option>
-    </select><br>
-    <input type="file" id="file" name="fileToUpload"><br>
-    <button type="submit"  name="submit" id="submit">Update</button>
-    <?php if (isset($_SESSION['error'])) {
-                echo '<p>' . $_SESSION['error'] . '</p>';
+        <form method="POST" enctype="multipart/form-data" class="max-500 box">
+            <div class="between">
+                <h1>Edit document</h1>
+                <div class="gap-row">
+                    <a href="<?= $filePath ?>" class="btn blue">View</a>
+                    <button name="update" class="btn lime">Update</button>
+                </div>
+            </div>
+            <?php if (isset($_SESSION['error'])) {
+                echo '<p class="error">' . $_SESSION['error'] . '</p>';
                 unset($_SESSION['error']);
             } ?>
-    </div>
-</form>
-
-
+            <input type="hidden" name="documentID" value="<?= $file['documentID'] ?>">
+            <label for="title">Title</label>
+            <input type="text" value="<?= $file['title'] ?>" name="title" id="title">
+            <label for="level">level</label>
+            <select id="level" name="level">
+                <option>low</option>
+                <option>mid</option>
+                <option>high</option>
+            </select>
+            <label for="newFile">Are you updating the file as well?</label>
+            <select id="newFile" name="newFile">
+                <option>yes</option>
+                <option>no</option>
+            </select>
+            <label for="file">New File</label>
+            <input type="file" id="file" name="fileToUpload">
+        </form>
 <?php
     }
 }

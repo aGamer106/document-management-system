@@ -17,60 +17,69 @@ if (isset($_POST['register'])) {
     $mobile = $_POST['mobile'];
     $role = $_POST['role'];
 
-    // Instantiate Class
-    include_once 'model/register.php';
-    include_once 'contro/registerContro.php';
-    $register = new registerContro($username, $password, $passwordConfirm, $firstName, $lastName, $email, $mobile, $role);
+    // Check if passwords match
+    if ($password !== $passwordConfirm) {
+        $_SESSION['error'] = 'Passwords do not match';
+    } else {
+        // Hash the password
+        $passwordHash = password_hash($password, PASSWORD_DEFAULT);
 
-    // Running the code
-    $register->register();
+        // Instantiate Class
+        include_once 'model/register.php';
+        include_once 'contro/registerContro.php';
+        $register = new registerContro($username, $password, $passwordConfirm, $firstName, $lastName, $email, $mobile, $role);
+        //        $register = new registerContro($username, $passwordHash, $firstName, $lastName, $email, $mobile, $role);
 
-    // Redirect if successful
-    header('location: login.php');
+        // Running the code
+        $register->register();
+
+        // Redirect if successful
+        header('location: login.php');
+    }
 }
 // Set title
 $title = 'Register';
 // Load the header
 include_once 'inc/head.php';
 ?>
-<form action="<?php $_SERVER['PHP_SELF'] ?>" method="POST"  id="Login-form-design" class="registration">
+<form action="<?php $_SERVER['PHP_SELF'] ?>" method="POST" class="max-500 box">
+    <h1>Sign up</h1>
+    <!--Error  -->
+    <?php if (isset($_SESSION['error'])) {
+        echo '<p class="error">' . $_SESSION['error'] . '</p>';
+        unset($_SESSION['error']);
+    } ?>
     <!-- Username -->
-    <label for="username">Username</label><br>
-    <input type="text" id="username" name="username" required><br>
+    <label for="username">Username</label>
+    <input type="text" id="username" name="username">
     <!-- Password  -->
-    <label for="password">Password</label><br>
-    <input type="password" id="password" name="password" required><br>
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password">
     <!-- Password Confirm -->
-    <label for="passwordConfirm">Password Confirm</label><br>
-    <input type="password" id="passwordConfirm" name="passwordConfirm" required><br>
+    <label for="passwordConfirm">Password Confirm</label>
+    <input type="password" id="passwordConfirm" name="passwordConfirm">
     <!-- First Name -->
-    <label for="firstName">First Name</label><br>
-    <input type="text" id="firstName" name="firstName" required><br>
+    <label for="firstName">First Name</label>
+    <input type="text" id="firstName" name="firstName">
     <!-- Last Name -->
-    <label for="lastName">Last Name</label><br>
-    <input type="text" id="lastName" name="lastName" required><br>
+    <label for="lastName">Last Name</label>
+    <input type="text" id="lastName" name="lastName">
     <!-- Email -->
-    <label for="email">Email</label><br>
-    <input type="email" id="email" name="email" required><br>
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email">
     <!-- Mobile -->
-    <label for="mobile">Mobile</label><br>
-    <input type="number" id="mobile" name="mobile" required><br>
+    <label for="mobile">Mobile</label>
+    <input type="number" id="mobile" name="mobile">
     <!-- Role -->
-    <label required for="role">Role</label><br>
+    <label for="role">Role</label>
     <select id="role" name="role">
         <option>Editor</option>
         <option>Viewer</option>
         <option>Adder</option>
         <option>Admin</option>
-    </select><br>
+    </select>
     <!-- Submit -->
-    <button type="submit" id="submit" name="register" style="margin-bottom:5px"value="Reset form" onclick="myFunction()">Register</button><br>
-    <p id="error" style="margin-bottom:200px"></p>
-    <!--Error  -->
-    <?php if (isset($_SESSION['error'])) {
-        echo $_SESSION['error'];
-        unset($_SESSION['error']);
-    } ?>
+    <button name="register" class="btn lime">Register</button>
 </form>
 <?php
 // Load the footer

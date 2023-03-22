@@ -1,11 +1,8 @@
 <?php
-// Load the header
-include_once 'inc/head.php';
 // Start the session
 session_start();
 // Only none logged on user can view this page
-if (isset($_SESSION['logged_on']))
-{
+if (isset($_SESSION['logged_on'])) {
     header('location: index.php');
 }
 // Check if user reached by POST method
@@ -27,29 +24,27 @@ if (isset($_POST['login'])) {
 }
 // Set title
 $title = 'Login';
-
+// Load the header
+include_once 'inc/head.php';
 ?>
-<div class="signIn">
-<h1>Log In</h1>
-</div>
-<form action="<?php $_SERVER['PHP_SELF'] ?>" method="POST" id="Login-form-design" class="registration">
-<div>
-    <label for="username">Username</label><br>
-    <input type="text" id="username" name="username"><br>
-</div>
-<div>
-    <label for="password">Password</label><br>
-    <input type="password" id="password" name="password">
-</div>
-     <input id="submit" type="submit" value="Log In" name="login"> <br>
-     <a href="#" class="forgotten-password" aria-label="forgotten password">Forgotten Password?</a>
-    <?php if(isset($_SESSION['error'])) {
-        echo $_SESSION['error'];
+<form method="POST" class="max-500 box">
+    <h1>Log In</h1>
+    <!--Error  -->
+    <?php if (isset($_SESSION['error'])) {
+        echo '<p class="error">' . $_SESSION['error'] . '</p>';
         unset($_SESSION['error']);
     } ?>
+    <!-- Username -->
+    <label for="username">Username</label>
+    <input type="text" id="username" name="username">
+    <!-- Password  -->
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password">
+    <!-- Submit -->
+    <button name="login" class="btn lime">Login</button>
+    <a href="#">Forgotten Password?</a>
 </form>
 <?php
 // Load the footer
 include_once 'inc/foot.php';
 ?>
- 

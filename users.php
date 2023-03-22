@@ -24,45 +24,52 @@ if (isset($_POST['deactivate'])) {
     $user->deactive($_POST['userID']);
 }
 $results = $user->getAllUser();
-?>
-
-
-
-
-<div class="user-table-container">
-  <input type="text" id="searchBar" placeholder="Search...">
-  <table class="user-table-styling">
-      <thead>
-          <tr>
-              <th>User ID</th>
-              <th>Name</th>
-              <th>Username</th>
-              <th>Email</th>
-              <th></th>
-          </tr>
-      </thead>
-      <tbody>
-          <?php foreach ($results as $result) { ?>
-              <tr>
-                  <td><?= $result['userID'] ?></td>
-                  <td><?= $result['firstName'] . ' ' . $result['lastName'] ?></td>
-                  <td><?= $result['username'] ?></td>
-                  <td><?= $result['email'] ?></td>
-                  <td>
-                      <form method="POST">
-                          <input type="hidden" name="userID" value="<?= $result['userID'] ?>">
-                          <?php if ($result['active'] == 0) { ?>
-                              <input type="submit"  id="accept" value="Activate" name="activate">
-                          <?php } else { ?>
-                              <input type="submit"  id="decline" value="De-activate" name="deactivate">
-                          <?php } ?>
-                      </form>
-                  </td>
-              </tr>
-          <?php } ?>
-      </tbody>
-  </table>
+if (isset($_SESSION['error'])) {
+    echo '<p class="error">' . $_SESSION['error'] . '</p>';
+    unset($_SESSION['error']);
+} ?>
+<div class="between">
+    <h1>Users</h1>
+    <input type="text" id="searchBar" placeholder="Search..." class="box">
 </div>
+<table>
+    <thead>
+        <tr>
+            <th>User ID</th>
+            <th>Name</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody id="table-body">
+        <?php foreach ($results as $result) { ?>
+            <tr>
+                <td class="flex gap-row">
+                    <?php if ($result['active'] == 0) { ?>
+                        <div class="circle red"></div>
+                    <?php } else { ?>
+                        <div class="circle lime"></div>
+                    <?php } ?>
+                    <?= $result['userID'] ?>
+                </td>
+                <td><?= $result['firstName'] . ' ' . $result['lastName'] ?></td>
+                <td><?= $result['username'] ?></td>
+                <td><?= $result['email'] ?></td>
+                <td>
+                    <form method="POST">
+                        <input type="hidden" name="userID" value="<?= $result['userID'] ?>">
+                        <?php if ($result['active'] == 0) { ?>
+                            <button name="activate" class="btn lime" style="width: 115px">Activate</button>
+                        <?php } else { ?>
+                            <button name="deactivate" class="btn red" style="width: 115px">De-activate</button>
+                        <?php } ?>
+                    </form>
+                </td>
+            </tr>
+        <?php } ?>
+    </tbody>
+</table>
 <?php
 // Load the footer
 include_once 'inc/foot.php';
